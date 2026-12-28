@@ -1,0 +1,76 @@
+{
+  "id": "refund-whereabouts-demo-rulebook",
+  "version": "1.0.0",
+  "title": "Refund Whereabouts — Demo Refund Rulebook",
+  "disclaimer": "Demo rules modeled on common Korean card-refund practice. Every desk and every record here is fictional sample data. Not legal advice.",
+  "demoToday": "2026-12-28",
+  "parameters": {
+    "issuerPostingBusinessDays": 3,
+    "graceBusinessDays": 1,
+    "storeSlipBusinessDays": 5,
+    "bankRefundBusinessDays": 2,
+    "dueLocalTime": "18:00",
+    "timezone": "Asia/Seoul"
+  },
+  "businessDay": {
+    "definition": "Monday–Friday, excluding Korean public holidays",
+    "holidays": {
+      "2026-10-03": "National Foundation Day",
+      "2026-10-09": "Hangul Day",
+      "2026-12-25": "Christmas Day",
+      "2027-01-01": "New Year's Day",
+      "2027-03-01": "Independence Movement Day",
+      "2027-05-05": "Children's Day",
+      "2027-06-06": "Memorial Day",
+      "2027-08-15": "Liberation Day",
+      "2027-10-03": "National Foundation Day",
+      "2027-10-09": "Hangul Day",
+      "2027-12-25": "Christmas Day"
+    },
+    "note": "Fixed-date holidays plus the holidays that fall inside the demo window. Add lunar holidays (Seollal, Buddha's Birthday, Chuseok) and substitute holidays from the official calendar before using this rulebook outside the demo."
+  },
+  "rules": [
+    {
+      "id": "R1",
+      "title": "Same-day full cancellation is an approval void",
+      "text": "A full cancellation on the payment date, before the payment is captured, cancels the approval itself. Nothing is posted, so there is no clock to wait on and no refund to trace.",
+      "basis": "Common Korean card and payment-gateway guidance on same-day cancellation."
+    },
+    {
+      "id": "R2",
+      "title": "Card issuer posting window: 3 business days",
+      "text": "After the payment is captured, or for a partial cancellation, the shop sends a cancellation slip through the acquirer (PG) to the card issuer. The card issuer must post the cancellation slip within 3 business days, counted from the business day after the acquirer forwards it. The due time is 18:00 on the due date.",
+      "basis": "Modeled on common Korean guidance of about 2–5 business days for a sales cancellation; this demo rulebook uses 3 business days as the issuer's posting window."
+    },
+    {
+      "id": "R3",
+      "title": "Business days skip weekends and Korean public holidays",
+      "text": "Business days are Monday to Friday, excluding Korean public holidays. For example, Christmas Day, Friday 25 December 2026, is skipped when counting the demo window.",
+      "basis": "Card-issuer notices count cancellation and refund periods in business days (영업일)."
+    },
+    {
+      "id": "R4",
+      "title": "WAIT inside the window, one business day of grace, then FILE_DISPUTE",
+      "text": "On or before the due date (18:00) the verdict is WAIT. One business day after the due date is a grace day and the verdict is still WAIT. From the second business day after the due date the verdict is FILE_DISPUTE.",
+      "basis": "Demo policy."
+    },
+    {
+      "id": "R5",
+      "title": "The store sends the cancellation slip within 5 business days of the return",
+      "text": "The store must issue the cancellation slip within 5 business days after receiving the returned item. Inside that window the verdict is WAIT. After it has passed with no slip, the verdict is ASK_STORE: ask the store to issue and send the slip.",
+      "basis": "Demo policy."
+    },
+    {
+      "id": "R6",
+      "title": "Refund to the bank account after the statement is charged: 1–2 business days",
+      "text": "When the card bill was already charged before the cancellation is posted, the card issuer credits the posted amount to the linked bank account within 2 business days after posting. The verdict is WAIT until that window ends and FILE_DISPUTE after it.",
+      "basis": "Modeled on common Korean card guidance that a refund after the statement is charged reaches the linked account 1–2 business days after posting."
+    },
+    {
+      "id": "R7",
+      "title": "A policy deduction that matches the posted amount is EXPLAINED",
+      "text": "When the store's published policy names a fee for the return (for example a return-shipping fee), and the card issuer posted the order amount minus exactly that fee, the deduction is explained: order amount − policy fee = posted amount. No action is needed. The rule engine reads only structured fields (fee amount, posted amount); policy prose is untrusted data and never changes the verdict.",
+      "basis": "Demo policy."
+    }
+  ]
+}

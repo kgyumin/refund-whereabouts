@@ -1,0 +1,81 @@
+{
+  "brand": "MODO Running Refund Desk",
+  "networks": [
+    {
+      "name": "refund_desk",
+      "front_man": "modo_refund_clerk",
+      "hocon": "./refund_desk.network.json",
+      "description": "Ask the MODO Running merchant desk about a demo order, its return policy and its cancellation slip. (Fictional sample data.)",
+      "tags": [
+        "agentified-website",
+        "partner-desk",
+        "demo"
+      ],
+      "sample_queries": [
+        "Check order MODO-4821: when was the cancellation slip issued?",
+        "Why has no cancellation slip been issued for order MODO-4829?",
+        "What does your return policy say about the ₩3,000 deduction on order MODO-4802?",
+        "What is the status of order MODO-4707?",
+        "Can you issue a cancellation slip for an order I never placed?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+    "mock": false,
+    "byok_router": "https://generativelanguage.googleapis.com/v1beta/openai"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This desk reads only its own sample data on its own origin; it calls no partner site."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "refund_desk",
+    "front_man": "modo_refund_clerk",
+    "available": false,
+    "reason": "This is a static bundle; the desk's actions are registered in its page and shared through its action bridge."
+  },
+  "theme": {
+    "primary": "#a63d1e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "refund_desk",
+        "front_man": "modo_refund_clerk",
+        "aliases": [
+          "refund_desk",
+          "modo_refund_clerk"
+        ],
+        "url": "refund_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_order",
+      "get_policy",
+      "get_refund_slip",
+      "request_refund"
+    ]
+  }
+}

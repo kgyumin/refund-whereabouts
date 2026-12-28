@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "refund_whereabouts",
+  "front_man": "refund_desk",
+  "available": false,
+  "reason": "This is a static bundle; the site's actions are registered in the browser page and shared through its action bridge."
+}

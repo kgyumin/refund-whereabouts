@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "card_desk",
+      "front_man": "mori_cardholder_clerk",
+      "aliases": [
+        "card_desk",
+        "mori_cardholder_clerk"
+      ],
+      "url": "card_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

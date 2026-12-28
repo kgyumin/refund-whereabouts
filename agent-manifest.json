@@ -1,0 +1,87 @@
+{
+  "brand": "Refund Whereabouts Relay",
+  "networks": [
+    {
+      "name": "refund_whereabouts",
+      "front_man": "refund_desk",
+      "hocon": "./refund_whereabouts.network.json",
+      "description": "Ask where a card refund is stuck. Your agent asks the store, the acquirer and the card issuer — each after you allow it — and a deterministic rule engine decides whether to wait, ask the store or file a dispute.",
+      "tags": [
+        "agentified-website",
+        "open-agentic-web",
+        "refund-tracking"
+      ],
+      "sample_queries": [
+        "Where is my ₩89,000 refund?",
+        "Should I file a dispute for the ₩120,000 order?",
+        "Switch to the case where the store never sent the slip and tell me what to do.",
+        "Why did I only get ₩59,000 back for the ₩62,000 order?",
+        "What personal data stays in my browser if I ask the store and the issuer?",
+        "Seal the evidence pack for the overdue case."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+    "mock": false,
+    "byok_router": "https://generativelanguage.googleapis.com/v1beta/openai"
+  },
+  "allowed_peers": [
+    "http://127.0.0.1:8081"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the three fictional partner desks in allowed_peers (MODO Running, HANBIT Pay, MORI Card) after the visitor agrees on a consent card for each, plus page-local actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "refund_whereabouts",
+    "front_man": "refund_desk",
+    "available": false,
+    "reason": "This is a static bundle; the site's actions are registered in the browser page and shared through its action bridge."
+  },
+  "theme": {
+    "primary": "#1d3a6e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "refund_whereabouts",
+        "front_man": "refund_desk",
+        "aliases": [
+          "refund_whereabouts",
+          "refund_desk"
+        ],
+        "url": "refund_whereabouts"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "list_cases",
+      "get_case",
+      "compute_clock",
+      "select_case",
+      "get_private_vault_status",
+      "seal_evidence",
+      "get_public_rulebook"
+    ]
+  }
+}

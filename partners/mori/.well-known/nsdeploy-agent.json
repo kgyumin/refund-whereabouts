@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "card_desk",
+  "front_man": "mori_cardholder_clerk",
+  "available": false,
+  "reason": "This is a static bundle; the desk's actions are registered in its page and shared through its action bridge."
+}

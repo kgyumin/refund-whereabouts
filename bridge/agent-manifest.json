@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "refund_whereabouts"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

@@ -1,0 +1,8 @@
+# Cloudflare Pages / Netlify headers for the partner hub (deploy this folder as the root).
+# Every file here is public agent data, a page or a bridge, so every path allows any
+# site to read or frame it. Do not add X-Frame-Options or frame-ancestors.
+/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: no-cache
+/runtime/sandbox-worker.js
+  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'

@@ -1,0 +1,19 @@
+# Headers for static hosts that read a _headers file (Cloudflare Pages, Netlify).
+# GitHub Pages ignores this file and sends Access-Control-Allow-Origin: * for static
+# files by itself. Do not block framing for /bridge/: callers load its page in a frame.
+/agent-manifest.json
+  Access-Control-Allow-Origin: *
+/refund_whereabouts.network.json
+  Access-Control-Allow-Origin: *
+/links.json
+  Access-Control-Allow-Origin: *
+/agent-mcp.json
+  Access-Control-Allow-Origin: *
+/.well-known/nsdeploy.json
+  Access-Control-Allow-Origin: *
+/.well-known/nsdeploy-agent.json
+  Access-Control-Allow-Origin: *
+/rules.json
+  Access-Control-Allow-Origin: *
+/runtime/sandbox-worker.js
+  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'

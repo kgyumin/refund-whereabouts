@@ -1,0 +1,80 @@
+{
+  "brand": "MORI Card Cardholder Desk",
+  "networks": [
+    {
+      "name": "card_desk",
+      "front_man": "mori_cardholder_clerk",
+      "hocon": "./card_desk.network.json",
+      "description": "Ask the MORI Card issuer desk whether a cancellation was posted, why an amount was posted, and about its posting and dispute rules. (Fictional sample data.)",
+      "tags": [
+        "agentified-website",
+        "partner-desk",
+        "demo"
+      ],
+      "sample_queries": [
+        "Has the cancellation for order MODO-4821 been posted yet?",
+        "What is the posting status of order MODO-4707?",
+        "Why was only ₩59,000 posted for order MODO-4802?",
+        "How many business days does MORI Card have to post a cancellation slip?",
+        "Can you post a cancellation for an order that has no slip from the store?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+    "mock": false,
+    "byok_router": "https://generativelanguage.googleapis.com/v1beta/openai"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This desk reads only its own sample data on its own origin; it calls no partner site."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "card_desk",
+    "front_man": "mori_cardholder_clerk",
+    "available": false,
+    "reason": "This is a static bundle; the desk's actions are registered in its page and shared through its action bridge."
+  },
+  "theme": {
+    "primary": "#4a2d7a"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "card_desk",
+        "front_man": "mori_cardholder_clerk",
+        "aliases": [
+          "card_desk",
+          "mori_cardholder_clerk"
+        ],
+        "url": "card_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_posting_status",
+      "get_card_rule",
+      "request_dispute"
+    ]
+  }
+}

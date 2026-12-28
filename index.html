@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Refund Whereabouts — who is holding your refund?</title>
+    <meta name="description" content="Refund Whereabouts asks the store, the acquirer and the card issuer — each from your browser after you allow it — where a card refund is stuck, and decides with deterministic code whether to wait, ask the store or file a dispute.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a class="brand" href="./index.html" aria-label="Refund Whereabouts home">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 8v8l5 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <span>Refund Whereabouts</span>
+        </a>
+        <nav class="persona" aria-label="View as — the four sites">
+          <span class="persona-label">View as</span>
+          <a class="persona-pill active" href="#top" aria-current="page">Shopper</a>
+          <a class="persona-pill" data-desk="modo" href="#desks">Store · MODO</a>
+          <a class="persona-pill" data-desk="hanbit" href="#desks">Acquirer · HANBIT</a>
+          <a class="persona-pill" data-desk="mori" href="#desks">Issuer · MORI</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <div id="rw-app">
+        <section class="hero wrap" id="top">
+          <div class="hero-copy">
+            <p class="eyebrow">Open Agentic Web Challenge · working demo</p>
+            <h1>Who is holding your <span class="accent">refund?</span></h1>
+            <p class="lede">A card refund travels through three desks — the <strong>store</strong>, the <strong>acquirer (PG)</strong> and the <strong>card issuer</strong> — and each one only sees its own step. Refund Whereabouts asks all three agents <strong>from your browser</strong>, after you allow each contact, and decides with deterministic code whether you should <strong>wait</strong>, <strong>ask the store</strong> or <strong>file a dispute</strong>.</p>
+            <ul class="hero-points">
+              <li>Three clocks: Store → Acquirer → Card issuer</li>
+              <li>Bring your own LLM key. Private details stay in this browser.</li>
+              <li>The AI explains. Code decides.</li>
+            </ul>
+          </div>
+          <div class="demo-stamp" aria-label="Sample data notice">
+            <span class="stamp-title">Sample data</span>
+            <span>Fictional desks and orders. Fixed demo date<br><strong id="demo-date">Mon, Dec 28, 2026</strong></span>
+            <span class="stamp-sub">Demo rules modeled on common Korean card-refund practice. Not legal advice.</span>
+          </div>
+        </section>
+
+        <section class="wrap case-section" aria-labelledby="cases-heading">
+          <div class="section-head">
+            <h2 id="cases-heading">Pick a case</h2>
+            <p>Four states a Korean card refund can be in. Switch any time — or just ask the assistant in your own words.</p>
+          </div>
+          <div id="case-picker" class="case-picker" role="tablist" aria-label="Demo cases"></div>
+        </section>
+
+        <section class="wrap desk-grid">
+          <div class="desk-main">
+            <article class="panel clocks-panel" aria-labelledby="clocks-heading">
+              <div class="panel-head">
+                <h2 id="clocks-heading">The three clocks</h2>
+                <span class="panel-hint" id="case-title-chip"></span>
+              </div>
+              <div id="posting-window" class="posting-window" hidden></div>
+              <ol id="clocks" class="clocks"></ol>
+              <p class="clock-note" id="clock-note"></p>
+            </article>
+
+            <article id="verdict" class="verdict-card" aria-live="polite"></article>
+
+            <div class="two-col">
+              <article class="panel privacy-panel" aria-labelledby="privacy-heading">
+                <h2 id="privacy-heading">Privacy: what crossed the line</h2>
+                <div id="privacy-panel"></div>
+              </article>
+              <article class="panel evidence-panel" aria-labelledby="evidence-heading">
+                <h2 id="evidence-heading">Evidence receipt</h2>
+                <div id="evidence-receipt"></div>
+              </article>
+            </div>
+          </div>
+
+          <aside class="desk-chat">
+            <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+              <h2 id="assistant-heading">Relay — your refund assistant</h2>
+              <p>Ask where your refund is. Your agent asks each desk only after you allow the contact, then cites the code-computed verdict.</p>
+              <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+              <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+              <div id="agent-app">
+                <div data-ns-slot="header"></div>
+                <div class="assistant-tools">
+                  <div data-ns-slot="agents"></div>
+                  <details class="assistant-settings">
+                    <summary>⚙ AI model settings</summary>
+                    <div data-ns-slot="settings"></div>
+                  </details>
+                </div>
+                <div data-ns-slot="chat"></div>
+              </div>
+            </section>
+          </aside>
+        </section>
+
+        <section class="wrap how-section" aria-labelledby="how-heading">
+          <h2 id="how-heading">How it works</h2>
+          <ol class="how-grid">
+            <li>
+              <span class="how-num">1</span>
+              <h3>Your browser asks the desks</h3>
+              <p>There is no server in the middle. Your browser loads each partner's public agent network and runs it on your own LLM key — only after a consent card names that origin and the request.</p>
+            </li>
+            <li>
+              <span class="how-num">2</span>
+              <h3>Facts, not opinions</h3>
+              <p>Each desk answers only from its own records: slip number and time, forwarding time, posting status. Partner replies and policy prose are treated as untrusted data.</p>
+            </li>
+            <li>
+              <span class="how-num">3</span>
+              <h3>Code decides the verdict</h3>
+              <p>The rulebook's dates, business days and Korean public holidays are computed in JavaScript. The model explains the result; it never invents a date or changes a verdict.</p>
+            </li>
+            <li>
+              <span class="how-num">4</span>
+              <h3>Irreversible steps ask first</h3>
+              <p>Filing a dispute or requesting a refund opens the partner's <em>own</em> window, where you confirm the amount and type your details. Sealing evidence asks in this page first.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section class="wrap desks-section" aria-labelledby="desks-heading">
+          <div class="section-head">
+            <h2 id="desks-heading">Four sites, four agent networks</h2>
+            <p>This page is the shopper's desk. The other three are independent fictional agentic websites — open one to see the same case from that desk's side.</p>
+          </div>
+          <div class="desk-cards" id="desk-cards"></div>
+          <p class="desks-note">Each partner publishes its own <code>agent-manifest.json</code> and data-only network JSON. Only the five allow-listed fields (order id, amount, paid date, return date, slip number) can cross an origin. The shopper's desk also publishes a read-only public rulebook any site may call.</p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <p><strong>Refund Whereabouts</strong> — an open-source demo (MIT). Every desk, order, slip and timestamp is fictional sample data.</p>
+        <p>Demo rules modeled on common Korean card-refund practice; not legal advice. Your LLM key goes only to the provider you choose.</p>
+      </div>
+    </footer>
+  </body>
+</html>

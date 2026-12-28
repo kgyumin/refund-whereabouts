@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "refund_desk",
+      "front_man": "modo_refund_clerk",
+      "aliases": [
+        "refund_desk",
+        "modo_refund_clerk"
+      ],
+      "url": "refund_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

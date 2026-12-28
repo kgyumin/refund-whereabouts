@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "refund_whereabouts",
+      "front_man": "refund_desk",
+      "aliases": [
+        "refund_whereabouts",
+        "refund_desk"
+      ],
+      "url": "refund_whereabouts"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

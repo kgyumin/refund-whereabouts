@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HANBIT Pay — Acquirer Settlement Desk</title>
+    <meta name="description" content="Fictional HANBIT Pay acquirer (PG) settlement console: cancellation slips received from the store and forwarded to the card issuer.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a class="brand" href="./index.html">
+          <span class="brand-mark" aria-hidden="true">H</span>
+          <span>HANBIT Pay <small>Acquirer (PG) settlement desk</small></span>
+        </a>
+        <nav class="persona" aria-label="View as — the four sites">
+          <span class="persona-label">View as</span>
+          <a class="pill" data-link="shopper" href="#">Shopper</a>
+          <a class="pill" data-link="modo" href="#">Store · MODO</a>
+          <a class="pill active" href="#top" aria-current="page">Acquirer · HANBIT</a>
+          <a class="pill" data-link="mori" href="#">Issuer · MORI</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <div id="hanbit-app" class="wrap">
+        <section class="hero">
+          <div>
+            <p class="eyebrow">Partner desk 2 of 3 · fictional acquirer</p>
+            <h1>Acquirer side: cancellation slips in transit</h1>
+            <p class="lede">HANBIT Pay receives cancellation slips from the store and forwards them to the card issuer. It records when a slip arrived and when it left — but not whether the card issuer posted it.</p>
+          </div>
+          <div class="demo-stamp">
+            <span class="stamp-title">Sample data</span>
+            <span>Fictional merchants and slips · demo date <strong id="demo-date">Mon, Dec 28, 2026</strong></span>
+          </div>
+        </section>
+
+        <div class="grid">
+          <section class="panel" aria-labelledby="slips-heading">
+            <h2 id="slips-heading">Cancellation slip pipeline</h2>
+            <div class="slip-head" aria-hidden="true">
+              <span>Order</span><span>Slip</span><span>Received</span><span>Forwarded</span><span>Status</span>
+            </div>
+            <ul id="slips" class="slips"></ul>
+            <div id="slip-detail" class="detail"></div>
+          </section>
+
+          <section class="panel" aria-labelledby="rules-heading">
+            <h2 id="rules-heading">Acquirer rules</h2>
+            <div id="rules-panel"></div>
+          </section>
+        </div>
+
+        <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+          <h2 id="assistant-heading">Ask HANBIT Pay</h2>
+          <p>Ask about a demo order's cancellation slip or the acquirer's forwarding rules. When the shopper's desk on another site calls this network, this desk answers from the same records.</p>
+          <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+          <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the desk directly.</p>
+          <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div class="assistant-tools">
+              <div data-ns-slot="agents"></div>
+              <details class="assistant-settings">
+                <summary>⚙ AI model settings</summary>
+                <div data-ns-slot="settings"></div>
+              </details>
+            </div>
+            <div data-ns-slot="chat"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <p><strong>HANBIT Pay</strong> is a fictional demo acquirer created for Refund Whereabouts. Every slip and time here is sample data.</p>
+        <p>Its agent network URL is <code>/hanbit/acquirer_desk</code>. The shopper's desk asks it only after the visitor allows the contact on a consent card.</p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MODO Running — Merchant Refund Desk</title>
+    <meta name="description" content="Fictional MODO Running merchant refund console: demo orders, cancellation slips, return policy and its own refund-request form.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a class="brand" href="./index.html">
+          <span class="brand-mark" aria-hidden="true">M</span>
+          <span>MODO Running <small>Merchant refund desk</small></span>
+        </a>
+        <nav class="persona" aria-label="View as — the four sites">
+          <span class="persona-label">View as</span>
+          <a class="pill" data-link="shopper" href="#">Shopper</a>
+          <a class="pill active" href="#top" aria-current="page">Store · MODO</a>
+          <a class="pill" data-link="hanbit" href="#">Acquirer · HANBIT</a>
+          <a class="pill" data-link="mori" href="#">Issuer · MORI</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <div id="modo-app" class="wrap">
+        <section class="hero">
+          <div>
+            <p class="eyebrow">Partner desk 1 of 3 · fictional merchant</p>
+            <h1>Store side: orders &amp; cancellation slips</h1>
+            <p class="lede">This is what MODO Running can see: the order, the return, and the cancellation slip it sends to its acquirer. It cannot see whether the card issuer has posted the refund.</p>
+          </div>
+          <div class="demo-stamp">
+            <span class="stamp-title">Sample data</span>
+            <span>Fictional orders and records · demo date <strong id="demo-date">Mon, Dec 28, 2026</strong></span>
+          </div>
+        </section>
+
+        <div class="grid">
+          <section class="panel" aria-labelledby="orders-heading">
+            <h2 id="orders-heading">Demo orders</h2>
+            <ul id="orders" class="orders"></ul>
+            <div id="order-detail" class="detail"></div>
+          </section>
+
+          <div class="stack">
+            <section class="panel" aria-labelledby="refund-heading">
+              <h2 id="refund-heading">Refund request — MODO Running's own form</h2>
+              <div id="refund-panel"></div>
+            </section>
+
+            <section class="panel" aria-labelledby="policy-heading">
+              <h2 id="policy-heading">Return &amp; refund policy</h2>
+              <div id="policy-panel"></div>
+            </section>
+          </div>
+        </div>
+
+        <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+          <h2 id="assistant-heading">Ask MODO Running</h2>
+          <p>Ask about a demo order, its refund status or the return policy. When the shopper's desk on another site calls this network, this desk answers from the same records.</p>
+          <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+          <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the console directly.</p>
+          <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div class="assistant-tools">
+              <div data-ns-slot="agents"></div>
+              <details class="assistant-settings">
+                <summary>⚙ AI model settings</summary>
+                <div data-ns-slot="settings"></div>
+              </details>
+            </div>
+            <div data-ns-slot="chat"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <p><strong>MODO Running</strong> is a fictional demo merchant created for Refund Whereabouts. Every order, slip and date here is sample data.</p>
+        <p>Its agent network URL is <code>/modo/refund_desk</code>. The shopper's desk asks it only after the visitor allows the contact on a consent card.</p>
+      </div>
+    </footer>
+  </body>
+</html>
