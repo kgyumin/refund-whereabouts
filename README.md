@@ -139,7 +139,7 @@ node scripts/set-origins.mjs --main https://kgyumin.github.io/refund-whereabouts
 # then rebuild the four networks (see Rebuild the networks) and commit
 ```
 
-With the hub on its own origin the runtime shows a consent card for each partner contact again (it is a different origin from the page), which is the interaction described in the top of this README and in the Devpost entry. Judgment for the challenge: the spec's Stage 1 check passes either way, but Stage 2 rewards "how effectively the site uses the spec" and the spec's interoperability list names loading a second origin's network after consent as a visible point — so two origins are preferable for the final submission if a free hosting account (Cloudflare Pages, email sign-up) can be added before the deadline.
+With the hub on its own origin the runtime shows a consent card for each partner contact again (it is a different origin from the page), which is the interaction described at the top of this README. Judgment for the challenge: the spec's Stage 1 check passes either way, but Stage 2 rewards "how effectively the site uses the spec" and the spec's interoperability list names loading a second origin's network after consent as a visible point — so two origins are preferable for the final submission if a free hosting account (Cloudflare Pages, email sign-up) can be added before the deadline.
 
 **Single-origin deployment command (the live build):**
 
@@ -149,7 +149,7 @@ node scripts/set-origins.mjs --main https://kgyumin.github.io/refund-whereabouts
 # then rebuild the four networks (see Rebuild the networks) and commit
 ```
 
-The partner paths stay `/modo/refund_desk`, `/hanbit/acquirer_desk` and `/mori/card_desk` (under the hub base URL), so the partner tool names and instructions do not change. `scripts/set-origins.mjs --local` switches back to the two-origin loopback setup.
+The partner paths stay `/modo/refund_desk`, `/hanbit/acquirer_desk` and `/mori/card_desk` under the hub base URL. The runtime names a partner tool after the full URL path after the host, so `scripts/set-origins.mjs` also rewrites the `{modo_tool}`/`{hanbit_tool}`/`{mori_tool}` names in the network instructions: `modo_refund_desk` on a root hub or local dev, `refund_whereabouts_partners_modo_refund_desk` on the live subpath. `scripts/set-origins.mjs --local` switches back to the two-origin loopback setup.
 
 ## Limitations
 
