@@ -9,7 +9,7 @@ import { DISPUTE_REASONS, ORDER_IDS, POSTINGS, disputeProblem, makeDisputeReceip
 
 export class DisputeWindow {
   // The site allowed to file a dispute through this window: the shopper's desk.
-  static CALLERS = ["http://127.0.0.1:8080"];
+  static CALLERS = ["https://kgyumin.github.io"];
 
   static SITE_NAME = "MORI Card";
   static CONFIRM_LABEL = "File dispute";

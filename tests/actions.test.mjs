@@ -182,7 +182,10 @@ test("network and manifest: every partner is labelled, allow-listed and closed",
     assert.ok(manifest.allowed_peers.includes(new URL(url).origin), `${url} origin is in allowed_peers`);
     assert.match(url, /\/(modo\/refund_desk|hanbit\/acquirer_desk|mori\/card_desk)$/);
   }
-  assert.deepEqual(manifest.allowed_peers, ["http://127.0.0.1:8081"]);
+  // Exactly the partner hub origin(s) the three desks live on — one origin today
+  // (separate origin in the local demo, the shopper's origin on co-bundled GitHub Pages).
+  const partnerOrigins = [...new Set(partnerUrls.map((url) => new URL(url).origin))];
+  assert.deepEqual(manifest.allowed_peers, partnerOrigins);
 
   const agents = network.tools.filter((entry) => typeof entry.instructions === "string");
   assert.deepEqual(agents.map((a) => a.name).sort(), ["clock_clerk", "dispute_clerk", "refund_desk"]);

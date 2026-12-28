@@ -1,6 +1,6 @@
 // Where the three fictional partner desks live. One line, so the deploy step can rewrite
 // the hub origin (scripts/set-origins.mjs) together with the network files.
-export const PARTNER_HUB = "http://127.0.0.1:8081";
+export const PARTNER_HUB = "https://kgyumin.github.io/refund-whereabouts/partners";
 
 export const PARTNER_DESKS = [
   {

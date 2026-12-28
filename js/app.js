@@ -219,7 +219,7 @@ export class RefundDeskPage {
     return {
       ok: true,
       ...vaultStatus([]),
-      consentRule: "Every partner contact shows a consent card naming the origin and the request first; nothing is fetched before the visitor allows it.",
+      consentRule: "Before contacting a partner on another origin, the runtime shows a consent card naming that origin and the request; nothing is fetched until the visitor allows it. Partner desks published on this site's own origin run as local networks under the closed allowed_peers list.",
       irreversibleRule: "Sealing evidence asks the visitor first; partner writes open the partner's own window.",
     };
   }
@@ -446,7 +446,7 @@ export class RefundDeskPage {
         <ul class="field-list">${kept}</ul>
         <p class="privacy-note">No tool result, partner request, prompt or trace contains these values. Store and card windows ask for your details directly.</p>
       </div>
-      <p class="privacy-consent">Consent first: each partner contact shows a card with its origin and the request, and nothing is fetched until you allow it.</p>`;
+      <p class="privacy-consent">Consent first: before a partner on another origin is contacted, a card names its origin and the request, and nothing is fetched until you allow it. Desks on this site's own origin stay local under the same origin allow-list.</p>`;
   }
 
   renderEvidence() {

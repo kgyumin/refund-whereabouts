@@ -9,7 +9,7 @@ import { RefundWindow } from "./refund-window.js";
 
 class BridgeActions {
   // The sites allowed to read this desk's sample data: the shopper's desk, exactly.
-  static CALLERS = ["http://127.0.0.1:8080"];
+  static CALLERS = ["https://kgyumin.github.io"];
 
   static registerActions(actions) {
     actions.register(BridgeActions.getOrderAction());

@@ -1,6 +1,6 @@
 // Links to the other desks (persona switcher). Rewritten by scripts/set-origins.mjs.
-export const MAIN_SITE = "http://127.0.0.1:8080/";
+export const MAIN_SITE = "https://kgyumin.github.io/refund-whereabouts/";
 export const SIBLING_DESKS = {
-  modo: "http://127.0.0.1:8081/modo/",
-  mori: "http://127.0.0.1:8081/mori/",
+  modo: "https://kgyumin.github.io/refund-whereabouts/partners/modo/",
+  mori: "https://kgyumin.github.io/refund-whereabouts/partners/mori/",
 };

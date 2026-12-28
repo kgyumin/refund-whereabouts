@@ -16,7 +16,7 @@ import {
 
 export class RefundWindow {
   // The site allowed to request a refund through this window: the shopper's desk.
-  static CALLERS = ["http://127.0.0.1:8080"];
+  static CALLERS = ["https://kgyumin.github.io"];
 
   static SITE_NAME = "MODO Running";
   static CONFIRM_LABEL = "Send refund request";

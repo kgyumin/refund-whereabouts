@@ -13,6 +13,7 @@ import { registerActions as registerModo } from "../partners/modo/bridge/bridge-
 import { registerActions as registerHanbit } from "../partners/hanbit/bridge/bridge-actions.js";
 import { registerActions as registerMori } from "../partners/mori/bridge/bridge-actions.js";
 import { registerActions as registerMainBridge } from "../bridge/bridge-actions.js";
+import { MAIN_SITE } from "../partners/modo/js/config.js";
 
 const root = path.dirname(fileURLToPath(new URL("../package.json", import.meta.url)));
 const MAIN_ORDER_IDS = CASES.map((rec) => rec.order.id);
@@ -28,6 +29,15 @@ function collect(register) {
 }
 
 const partnerFolders = ["modo", "hanbit", "mori"];
+// The shopper's desk origin as the partner desks are configured for this build.
+const shopperOrigin = new URL(MAIN_SITE).origin;
+const partnerOriginsOfMain = () =>
+  [...new Set(
+    mainNetwork.tools
+      .find((agent) => agent.name === "refund_desk")
+      .tools.filter((tool) => /^https?:\/\//.test(tool))
+      .map((tool) => new URL(tool).origin),
+  )];
 const partnerDefs = {
   modo: collect(registerModo),
   hanbit: collect(registerHanbit),
@@ -42,7 +52,7 @@ test("every partner bridge shares exactly its manifest agentTools, each read for
     assert.deepEqual([...defs.keys()].sort(), [...manifest.actions.agentTools].sort(), folder);
     for (const def of defs.values()) {
       assert.equal(def.availability, "bridge", `${folder}/${def.name}`);
-      assert.deepEqual(def.callerOrigins, ["http://127.0.0.1:8080"], `${folder}/${def.name}`);
+      assert.deepEqual(def.callerOrigins, [shopperOrigin], `${folder}/${def.name}`);
       assert.ok(!def.callerOrigins.includes("*"));
       assert.ok(def.description && def.description.length > 40, `${folder}/${def.name} description`);
     }
@@ -80,7 +90,7 @@ test("private context wiring: dispute_ref and seal_no flow only along declared a
   assert.ok(mainFront.allow.from_downstream.sly_data.includes("dispute_ref"));
   assert.ok(mainFront.allow.to_upstream.sly_data.includes("dispute_ref"));
   assert.ok(mainFront.allow.to_upstream.sly_data.includes("seal_no"));
-  assert.ok(mainFront.tools.includes("http://127.0.0.1:8081/mori/card_desk"));
+  assert.ok(mainFront.tools.some((tool) => /\/mori\/card_desk$/.test(tool)));
   // seal_evidence is the only writer of seal_no and marks it in slyData.writes.
   assert.match(readFileSync(path.join(root, "site-actions.js"), "utf8"), /writes: \["seal_no"\]/);
 });
@@ -163,8 +173,8 @@ test("each partner manifest and network is self-contained and calls no one", () 
     const bridge = readJson(`partners/${folder}/bridge/agent-manifest.json`);
     assert.equal(bridge.actions.module, "./bridge-actions.js");
   }
-  // Main manifest lists only the hub origin on loopback for local dev.
-  assert.deepEqual(mainManifest.allowed_peers, ["http://127.0.0.1:8081"]);
+  // Main manifest lists only the origin(s) the three partner desks are published on.
+  assert.deepEqual(mainManifest.allowed_peers, partnerOriginsOfMain());
   assert.equal(mainManifest.deployment.mode, "static");
   assert.ok(mainManifest.actions.agentTools.length >= 7);
 });

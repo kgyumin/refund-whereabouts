@@ -34,14 +34,23 @@
     # URL in the front agent's tools. Local demo addresses; the deploy step rewrites the
     # hub origin (scripts/set-origins.mjs).
     "link_labels": {
-        "http://127.0.0.1:8081/modo/refund_desk": "MODO Running (store)",
-        "http://127.0.0.1:8081/hanbit/acquirer_desk": "HANBIT Pay (acquirer)",
-        "http://127.0.0.1:8081/mori/card_desk": "MORI Card (issuer)"
+        "https://kgyumin.github.io/refund-whereabouts/partners/modo/refund_desk": "MODO Running (store)",
+        "https://kgyumin.github.io/refund-whereabouts/partners/hanbit/acquirer_desk": "HANBIT Pay (acquirer)",
+        "https://kgyumin.github.io/refund-whereabouts/partners/mori/card_desk": "MORI Card (issuer)"
     },
 
     "commondefs": {
         "replacement_strings": {
             "site_name": "Refund Whereabouts",
+
+            # The names the runtime gives the three partner tools: the partner URL path
+            # after the host, with every character outside [A-Za-z0-9_] turned into "_".
+            # They depend on where the hub is published, so scripts/set-origins.mjs
+            # rewrites them together with the URLs (e.g. modo_refund_desk ->
+            # refund_whereabouts_partners_modo_refund_desk on the live subpath).
+            "modo_tool": "refund_whereabouts_partners_modo_refund_desk",
+            "hanbit_tool": "refund_whereabouts_partners_hanbit_acquirer_desk",
+            "mori_tool": "refund_whereabouts_partners_mori_card_desk",
 
             "grounding_rules": """
 Facts come only from website_* tool results and from this conversation.
@@ -103,10 +112,10 @@ You are the assistant on the {site_name} website. You help a shopper find where 
 {grounding_rules}
 {result_rules}
 How to work:
-- Always ask clock_clerk for the verdict on the case id: it runs the deterministic rule engine (verdict, due date, next check, posting window, rules cited). Quote its numbers exactly; never compute dates or change a verdict yourself.
+- Always ask clock_clerk for the verdict on the case id: it runs the deterministic rule engine. Quote its numbers exactly; never compute dates or change a verdict yourself.
 - For sealing evidence, a dispute note or privacy questions, ask dispute_clerk.
-- Call one partner desk at a time, once each per message: modo_refund_desk (store order, policy, slip), hanbit_acquirer_desk (receipt, forwarding times), mori_card_desk (posting status, rules). Put only the order id, amounts and dates in the request. If the visitor declines a card, say that desk could not be checked.
-- For FILE_DISPUTE, tell the visitor to file it with mori_card_desk (MORI Card's own window asks them to confirm), then ask dispute_clerk to seal the evidence. For ASK_STORE, offer MODO Running's own refund window through modo_refund_desk.
+- Call one partner desk at a time, once each per message: {modo_tool} (store), {hanbit_tool} (acquirer), {mori_tool} (issuer). Send only the order id, amounts and dates. If the visitor declines a consent card, say that desk could not be checked.
+- For FILE_DISPUTE, tell the visitor to file with {mori_tool} (its own window asks them to confirm), then ask dispute_clerk to seal the evidence. For ASK_STORE, offer MODO Running's refund window through {modo_tool}.
 {partner_rules}
 {cruse_rules}
 """,
@@ -128,9 +137,9 @@ How to work:
                 "website_get_public_rulebook",
                 "clock_clerk",
                 "dispute_clerk",
-                "http://127.0.0.1:8081/modo/refund_desk",
-                "http://127.0.0.1:8081/hanbit/acquirer_desk",
-                "http://127.0.0.1:8081/mori/card_desk"
+                "https://kgyumin.github.io/refund-whereabouts/partners/modo/refund_desk",
+                "https://kgyumin.github.io/refund-whereabouts/partners/hanbit/acquirer_desk",
+                "https://kgyumin.github.io/refund-whereabouts/partners/mori/card_desk"
             ]
         },
         {

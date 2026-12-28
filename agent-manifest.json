@@ -27,7 +27,7 @@
     "byok_router": "https://generativelanguage.googleapis.com/v1beta/openai"
   },
   "allowed_peers": [
-    "http://127.0.0.1:8081"
+    "https://kgyumin.github.io"
   ],
   "peer_policy": {
     "mode": "closed",

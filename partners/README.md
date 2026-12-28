@@ -28,9 +28,9 @@ Deploy this folder as the root of a static site on its own origin — for exampl
   Access-Control-Allow-Origin: *
 ```
 
-on every path (the three desks' manifests, network files, bridges and pages), and adds the sandbox-worker CSP. Do not deploy the hub on the same origin as the shopper's desk: on the same origin the runtime skips the consent card and the demonstration of per-origin consent is lost.
+on every path (the three desks' manifests, network files, bridges and pages), and adds the sandbox-worker CSP. Prefer a **different origin** from the shopper's desk: on the same origin the reference runtime skips the consent card and the demonstration of per-origin consent is lost. The live GitHub Pages demo is a single-origin co-bundled deployment (allowed by MVP Profile 0.3) — it runs everything, including the action bridges and the partner windows, but without the three consent cards.
 
-When the public origins change, run `node scripts/set-origins.mjs --main <shopper origin + path> --hub <hub origin>` from the repository root and rebuild the four networks (it updates the bridge `callerOrigins`, the shopper's `allowed_peers` and partner URLs).
+When the public origins change, run `node scripts/set-origins.mjs --main <shopper site URL> --hub <hub base URL>` from the repository root and rebuild the four networks (it updates the bridge `callerOrigins`, the shopper's `allowed_peers` and partner URLs). On one origin pass `--hub <shopper site URL>/partners --allow-same-origin`; `--local` restores the two-origin loopback setup.
 
 ## What the shopper's desk may call
 
