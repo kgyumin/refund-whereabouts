@@ -27,7 +27,7 @@
     "byok_router": "https://generativelanguage.googleapis.com/v1beta/openai"
   },
   "allowed_peers": [
-    "https://kgyumin.github.io"
+    "https://refund-whereabouts.xcv232.workers.dev"
   ],
   "peer_policy": {
     "mode": "closed",

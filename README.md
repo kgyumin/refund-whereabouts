@@ -124,32 +124,22 @@ The three partner sites are the reference **Refund Desk Kit**: a merchant, an ac
 
 ## Publishing
 
-**Live (GitHub Pages, one co-bundled origin):**
+**Live (two origins: GitHub Pages for the shopper's desk, Cloudflare Workers for the partner hub):**
 
-- Shopper's desk: `https://kgyumin.github.io/refund-whereabouts/`
-- Partner hub: `https://kgyumin.github.io/refund-whereabouts/partners/` — MODO Running `/partners/modo/`, HANBIT Pay `/partners/hanbit/`, MORI Card `/partners/mori/`
+- Shopper's desk: `https://kgyumin.github.io/refund-whereabouts/` (GitHub Pages, `gh-pages` branch)
+- Partner hub: `https://refund-whereabouts.xcv232.workers.dev` (Cloudflare Workers static assets, deployed from `partners/`) — MODO Running `/modo/`, HANBIT Pay `/hanbit/`, MORI Card `/mori/`
 
-On this single origin every network URL is under the shopper's site: `https://kgyumin.github.io/refund-whereabouts/partners/modo/refund_desk`, `…/partners/hanbit/acquirer_desk`, `…/partners/mori/card_desk`. MVP Profile 0.3 allows networks and supporting files to be co-bundled on one origin ("Conformance does not require a cross-origin deployment"), so the official `check_site.mjs` checks this deployment the same way. The closed `allowed_peers` list still names the exact origin (`https://kgyumin.github.io`), and the partner bridges still accept only the shopper's origin. What changes is the reference runtime's consent rule: a network published by the same site runs as a local network, so the three per-origin consent cards are **not** shown on this one-origin build. Everything else — the three partner networks and their action bridges, the partner's own confirmation windows for refunds and disputes, the private-context allow-list and the deterministic verdicts — runs the same.
-
-**Separate partner origin (recommended for the full consent-card demo):** host `partners/` as the root of a second static site — for example a Cloudflare Pages project with root directory `partners/` (its `partners/_headers` sends `Access-Control-Allow-Origin: *` for every path), giving an origin such as `https://refund-whereabouts-demo.pages.dev`. Then:
+Every network URL points at the hub origin: `https://refund-whereabouts.xcv232.workers.dev/modo/refund_desk`, `…/hanbit/acquirer_desk`, `…/mori/card_desk`. The closed `allowed_peers` list names that origin only (`https://refund-whereabouts.xcv232.workers.dev`), and each partner bridge accepts only the shopper's origin (`https://kgyumin.github.io`). Because the partner desks are on a different origin from the shopper's page, the reference runtime shows the three per-origin **consent cards** live: before the first contact with MODO Running, HANBIT Pay and MORI Card, a card names the partner, its origin and the request (first 140 characters), and nothing is fetched from that origin until the visitor allows it. The live build is:
 
 ```shell
 node scripts/set-origins.mjs --main https://kgyumin.github.io/refund-whereabouts/ \
-  --hub https://refund-whereabouts-demo.pages.dev
-# then rebuild the four networks (see Rebuild the networks) and commit
+  --hub https://refund-whereabouts.xcv232.workers.dev
+# then rebuild the four networks (see Rebuild the networks) and commit; push main and gh-pages
 ```
 
-With the hub on its own origin the runtime shows a consent card for each partner contact again (it is a different origin from the page), which is the interaction described at the top of this README. Judgment for the challenge: the spec's Stage 1 check passes either way, but Stage 2 rewards "how effectively the site uses the spec" and the spec's interoperability list names loading a second origin's network after consent as a visible point — so two origins are preferable for the final submission if a free hosting account (Cloudflare Pages, email sign-up) can be added before the deadline.
+The partner paths stay `/modo/refund_desk`, `/hanbit/acquirer_desk` and `/mori/card_desk` under the hub base URL. The runtime names a partner tool after the full URL path after the host, so `scripts/set-origins.mjs` also rewrites the `{modo_tool}`/`{hanbit_tool}`/`{mori_tool}` names in the network instructions: `modo_refund_desk` on a root hub (the live Workers origin) or local dev, `refund_whereabouts_partners_modo_refund_desk` on a subpath hub. `scripts/set-origins.mjs --local` switches back to the two-origin loopback setup.
 
-**Single-origin deployment command (the live build):**
-
-```shell
-node scripts/set-origins.mjs --main https://kgyumin.github.io/refund-whereabouts/ \
-  --hub https://kgyumin.github.io/refund-whereabouts/partners --allow-same-origin
-# then rebuild the four networks (see Rebuild the networks) and commit
-```
-
-The partner paths stay `/modo/refund_desk`, `/hanbit/acquirer_desk` and `/mori/card_desk` under the hub base URL. The runtime names a partner tool after the full URL path after the host, so `scripts/set-origins.mjs` also rewrites the `{modo_tool}`/`{hanbit_tool}`/`{mori_tool}` names in the network instructions: `modo_refund_desk` on a root hub or local dev, `refund_whereabouts_partners_modo_refund_desk` on the live subpath. `scripts/set-origins.mjs --local` switches back to the two-origin loopback setup.
+**Other deployment shapes:** the same hub folder can be hosted at the root of any other static host (Cloudflare Pages, etc.) — `partners/_headers` sends `Access-Control-Allow-Origin: *` for every path and the sandbox-worker CSP. A **single-origin co-bundled build** (`--hub https://kgyumin.github.io/refund-whereabouts/partners --allow-same-origin`, allowed by MVP Profile 0.3) still runs all three partner networks and their bridges, but the reference runtime treats same-origin partners as local networks and shows no consent card for them.
 
 ## Limitations
 

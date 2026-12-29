@@ -34,9 +34,9 @@
     # URL in the front agent's tools. Local demo addresses; the deploy step rewrites the
     # hub origin (scripts/set-origins.mjs).
     "link_labels": {
-        "https://kgyumin.github.io/refund-whereabouts/partners/modo/refund_desk": "MODO Running (store)",
-        "https://kgyumin.github.io/refund-whereabouts/partners/hanbit/acquirer_desk": "HANBIT Pay (acquirer)",
-        "https://kgyumin.github.io/refund-whereabouts/partners/mori/card_desk": "MORI Card (issuer)"
+        "https://refund-whereabouts.xcv232.workers.dev/modo/refund_desk": "MODO Running (store)",
+        "https://refund-whereabouts.xcv232.workers.dev/hanbit/acquirer_desk": "HANBIT Pay (acquirer)",
+        "https://refund-whereabouts.xcv232.workers.dev/mori/card_desk": "MORI Card (issuer)"
     },
 
     "commondefs": {
@@ -48,9 +48,9 @@
             # They depend on where the hub is published, so scripts/set-origins.mjs
             # rewrites them together with the URLs (e.g. modo_refund_desk ->
             # refund_whereabouts_partners_modo_refund_desk on the live subpath).
-            "modo_tool": "refund_whereabouts_partners_modo_refund_desk",
-            "hanbit_tool": "refund_whereabouts_partners_hanbit_acquirer_desk",
-            "mori_tool": "refund_whereabouts_partners_mori_card_desk",
+            "modo_tool": "modo_refund_desk",
+            "hanbit_tool": "hanbit_acquirer_desk",
+            "mori_tool": "mori_card_desk",
 
             "grounding_rules": """
 Facts come only from website_* tool results and from this conversation.
@@ -137,9 +137,9 @@ How to work:
                 "website_get_public_rulebook",
                 "clock_clerk",
                 "dispute_clerk",
-                "https://kgyumin.github.io/refund-whereabouts/partners/modo/refund_desk",
-                "https://kgyumin.github.io/refund-whereabouts/partners/hanbit/acquirer_desk",
-                "https://kgyumin.github.io/refund-whereabouts/partners/mori/card_desk"
+                "https://refund-whereabouts.xcv232.workers.dev/modo/refund_desk",
+                "https://refund-whereabouts.xcv232.workers.dev/hanbit/acquirer_desk",
+                "https://refund-whereabouts.xcv232.workers.dev/mori/card_desk"
             ]
         },
         {

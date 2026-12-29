@@ -21,14 +21,14 @@ The hub must be a **different origin** from the shopper's desk (`http://127.0.0.
 
 ## Deploying the hub
 
-Deploy this folder as the root of a static site on its own origin — for example a Cloudflare Pages project with root directory `partners/`. `partners/_headers` sends:
+Deploy this folder as the root of a static site on its own origin — the live hub is a Cloudflare Workers static-assets project deployed from `partners/` at `https://refund-whereabouts.xcv232.workers.dev` (a Cloudflare Pages project with root directory `partners/` works the same way). `partners/_headers` sends:
 
 ```text
 /*
   Access-Control-Allow-Origin: *
 ```
 
-on every path (the three desks' manifests, network files, bridges and pages), and adds the sandbox-worker CSP. Prefer a **different origin** from the shopper's desk: on the same origin the reference runtime skips the consent card and the demonstration of per-origin consent is lost. The live GitHub Pages demo is a single-origin co-bundled deployment (allowed by MVP Profile 0.3) — it runs everything, including the action bridges and the partner windows, but without the three consent cards.
+on every path (the three desks' manifests, network files, bridges and pages), and adds the sandbox-worker CSP. Prefer a **different origin** from the shopper's desk: on the same origin the reference runtime skips the consent card and the demonstration of per-origin consent is lost. The live demo uses that split — the shopper's desk is on `https://kgyumin.github.io/refund-whereabouts/` and this hub is on `https://refund-whereabouts.xcv232.workers.dev`, so the three per-origin consent cards are shown. (A single-origin co-bundled deployment is still allowed by MVP Profile 0.3; it runs everything, including the action bridges and the partner windows, but without the consent cards.)
 
 When the public origins change, run `node scripts/set-origins.mjs --main <shopper site URL> --hub <hub base URL>` from the repository root and rebuild the four networks (it updates the bridge `callerOrigins`, the shopper's `allowed_peers` and partner URLs). On one origin pass `--hub <shopper site URL>/partners --allow-same-origin`; `--local` restores the two-origin loopback setup.
 

@@ -25,7 +25,7 @@ This demo follows the Open Agentic Web MVP Profile 0.3 security and privacy rule
 - **Deny-by-default private context.** The network's `sly_data` allow rules name fields explicitly (`order_id`, `amount_krw`, `paid_date`, `return_date`, `slip_no` downstream; `dispute_ref` back; `dispute_ref`, `seal_no` to the page). No rule is `true` or `"*"`. `filterSlyPayload()` in `js/privacy.js` keeps only allow-listed keys.
 - **Private to you.** The seal number (`seal_no`) and the dispute case reference (`dispute_ref`) are returned as `sly_data`, removed from the tool result before any model reads it, and shown to the visitor in the chat's "Private to you" note.
 - **Partner allow-list.** `peer_policy.mode` is `closed`; `allowed_peers` lists only the partner hub origin. Every partner URL in the network has a `link_labels` entry (checked by the build and by tests).
-- **Bridge exposure.** The partner bridges expose reads and the two writes only to the shopper's desk origin (`callerOrigins` is the shopper's origin — `http://127.0.0.1:8080` in local dev, `https://kgyumin.github.io` in the live GitHub Pages build — set by `scripts/set-origins.mjs`). The shopper's bridge shares only `get_public_rulebook` with `"*"` — public data already served at `/rules.json`. Writes never use `"*"`.
+- **Bridge exposure.** The partner bridges expose reads and the two writes only to the shopper's desk origin (`callerOrigins` is the shopper's origin — `http://127.0.0.1:8080` in local dev, `https://kgyumin.github.io` in the live GitHub Pages shopper build — set by `scripts/set-origins.mjs`). The shopper's bridge shares only `get_public_rulebook` with `"*"` — public data already served at `/rules.json`. Writes never use `"*"`.
 
 ## Fail-closed and unknown outcomes
 
@@ -37,7 +37,7 @@ This demo follows the Open Agentic Web MVP Profile 0.3 security and privacy rule
 
 - No API key in any public file: `check_site.mjs` (`files.secrets`) scans the agent files, and `tests/actions.test.mjs` / `tests/partners.test.mjs` scan the public files for key patterns and for the private vault values.
 - No third-party scripts, fonts, pixels or analytics. Everything is served from the site's own origin.
-- Hosting: HTTPS only. The public agent files need `Access-Control-Allow-Origin: *` (GitHub Pages does this automatically; `_headers` does it on Cloudflare Pages). Do not send `X-Frame-Options` or `frame-ancestors` for `bridge/` — callers load `bridge/action-bridge.html` in a hidden frame. `runtime/sandbox-worker.js` is served with `default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'`.
+- Hosting: HTTPS only. The public agent files need `Access-Control-Allow-Origin: *` (GitHub Pages does this automatically; `_headers` does it on Cloudflare Workers static assets and Pages). Do not send `X-Frame-Options` or `frame-ancestors` for `bridge/` — callers load `bridge/action-bridge.html` in a hidden frame. `runtime/sandbox-worker.js` is served with `default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'`.
 - The `runtime/` copies are the reference runtime from the official `agentify-website` skill, unmodified.
 - The demo writes nothing to a server. "Sealed evidence" and "dispute received" receipts live in the browser page session only.
 
